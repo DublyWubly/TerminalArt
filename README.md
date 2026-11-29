@@ -25,7 +25,7 @@ The full plan is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Setup
 ```bash
-git clone ________ TermPaint
+git clone https://github.com/DublyWubly/TerminalArt TermPaint
 cd TermPaint
 ```
 With Conda:
@@ -38,13 +38,12 @@ Without Conda (install `nasm` and `binutils` with your package manager):
 pip install -r requirements.txt
 ```
 Run: `________`
-Example input / output: `________`
 
 ## Roadmap
 - [x] Plan scope and priorities
 - [x] Design the system diagram
 - [x] Set up the environment
-- [ ] Python prototype
-- [ ] NASM renderer
-- [ ] Tests
+- [x] Python prototype
+- [x] NASM renderer
+- [x] Tests
 - [ ] Extras (color, video, presets)

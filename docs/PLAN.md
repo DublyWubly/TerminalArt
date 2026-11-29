@@ -12,27 +12,10 @@ Take an image path, draw the image as ASCII art sized to the current terminal.
 
 ## Priorities
 ![Priority matrix](priority-matrix.png)
-
-| | Urgent | Not urgent |
-|---|---|---|
-| Important | Parse images, convert to ASCII, lighting symbols | Parse videos, convert to images, time to art |
-| Not important | Terminal colors, file checking, slight animations | Export ASCII GIF, presets, other OSes |
-
 The MVP is the top-left box. Everything else waits until the MVP works.
 
 ## Pipeline
 ![System diagram](system-diagram.png)
-
-| Step | Diagram box | Language |
-|---|---|---|
-| 1 | User gives file path | NASM (argv) |
-| 2 | Process the photo | Python |
-| 3 | Load parsed file | NASM |
-| 4 | Fetch terminal size | NASM |
-| 5 | Compute cell grid | NASM |
-| 6 | Average each block | NASM |
-| 7 | Map luminance to character | NASM |
-| 8 | Write ASCII to terminal | NASM |
 
 ## Step Details
 
@@ -43,8 +26,6 @@ The MVP is the top-left box. Everything else waits until the MVP works.
 
 ### 2. Process the photo (Python)
 - Open the image with Pillow. Any format Pillow supports works (PNG, JPEG, BMP, GIF).
-- If it has transparency, paste it onto a black background first.
-- Convert to grayscale (`"L"` mode): `L = 0.299R + 0.587G + 0.114B`.
 - Save it as a `.tpr` file (format below).
 
 ### The `.tpr` file format
@@ -75,7 +56,7 @@ Expected file size: `12 + width * height`. Anything else means the file is broke
 - Start with `cell_w = ceil(width / term_cols)`.
 - While `height / cell_h > term_rows - 1`, increase `cell_w`.
 - Output size: `cols = width / cell_w`, `rows = height / cell_h`.
-- Integer math only, so this maps straight onto `div`.
+- Integer math only.
 
 ### 6. Average each block
 - For each block, add up every pixel's brightness into a 64-bit register.
