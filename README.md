@@ -46,4 +46,6 @@ Run: `________`
 - [x] Python prototype
 - [x] NASM renderer
 - [x] Tests
-- [ ] Extras (color, video, presets)
+- [x] Extras (color, video, presets)
+
+Scheduled feature added was Color apart of extras an addition to the mvp.
